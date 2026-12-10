@@ -1,0 +1,293 @@
+
+.cc-register-page {
+    min-height: 100vh;
+    padding: 55px 8% 20px;
+    background: #080f25;
+    color: white;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.cc-register-container {
+    max-width: 1150px;
+    min-height: 780px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.cc-register-info {
+    padding: 30px 0;
+}
+
+.cc-register-brand {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.cc-register-brand span {
+    color: #8198ff;
+}
+
+.cc-register-eyebrow {
+    margin-top: 100px;
+    color: #91a7ff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cc-register-info h1 {
+    margin: 22px 0;
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.cc-register-info h1 span {
+    color: #8198ff;
+}
+
+.cc-register-description {
+    max-width: 420px;
+    color: #aab5cd;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.cc-register-benefits {
+    margin-top: 40px;
+}
+
+.cc-register-benefits p {
+    margin: 17px 0;
+    color: #c5cee2;
+    font-size: 13px;
+}
+
+.cc-register-form-card {
+    padding: 38px;
+    border: 1px solid #26365d;
+    border-radius: 16px;
+    background: #111d3b;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.cc-register-heading > span {
+    color: #91a7ff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+}
+
+.cc-register-heading h2 {
+    margin: 12px 0 8px;
+    font-size: 30px;
+}
+
+.cc-register-heading p {
+    color: #aab5cd;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cc-role-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.cc-role-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    border: 1px solid #354467;
+    border-radius: 9px;
+    background: #172647;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cc-role-option.active {
+    border-color: #8198ff;
+    background: #263968;
+    box-shadow: 0 0 0 1px #8198ff;
+}
+
+.cc-role-option:hover {
+    border-color: #8198ff;
+}
+
+.cc-role-icon {
+    font-size: 23px;
+    color: #91a7ff;
+}
+
+.cc-role-option strong,
+.cc-role-option small {
+    display: block;
+}
+
+.cc-role-option strong {
+    font-size: 12px;
+}
+
+.cc-role-option small {
+    margin-top: 5px;
+    color: #aab5cd;
+    font-size: 9px;
+}
+
+.cc-form-field {
+    margin-bottom: 17px;
+}
+
+.cc-form-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dce4f7;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cc-form-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #354467;
+    border-radius: 7px;
+    outline: none;
+    background: #0d1934;
+    color: white;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.cc-form-field input::placeholder {
+    color: #7583a2;
+}
+
+.cc-form-field input:focus {
+    border-color: #8198ff;
+    box-shadow: 0 0 0 3px rgba(129, 152, 255, 0.1);
+}
+
+.cc-field-hint {
+    display: block;
+    margin-top: 7px;
+    color: #91a0bd;
+    font-size: 10px;
+}
+
+.cc-register-error {
+    margin-bottom: 15px;
+    color: #ff9999;
+    font-size: 12px;
+}
+
+.cc-register-submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #5575ff;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cc-register-submit:hover {
+    background: #3e5ee9;
+    transform: translateY(-2px);
+}
+
+.cc-register-submit span {
+    font-size: 19px;
+}
+
+.cc-register-login {
+    margin-top: 23px;
+    color: #aab5cd;
+    text-align: center;
+    font-size: 12px;
+}
+
+.cc-register-login a {
+    color: #91a7ff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cc-register-footer {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #263451;
+    color: #75819d;
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .cc-register-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .cc-register-info {
+        padding-bottom: 0;
+    }
+
+    .cc-register-eyebrow {
+        margin-top: 50px;
+    }
+
+    .cc-register-info h1 {
+        max-width: 600px;
+    }
+
+    .cc-register-description {
+        max-width: 550px;
+    }
+
+    .cc-register-benefits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 25px;
+    }
+
+    .cc-register-benefits p {
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .cc-register-page {
+        padding: 30px 5% 20px;
+    }
+
+    .cc-register-form-card {
+        padding: 23px 18px;
+    }
+
+    .cc-register-info h1 {
+        font-size: 42px;
+    }
+
+    .cc-role-selection {
+        grid-template-columns: 1fr;
+    }
+}
