@@ -1,28 +1,45 @@
+
 package com.example.CareerConnect.Entity;
 
 import jakarta.persistence.*;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name="job_application")
+@Table(
+        name = "job_applications",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = {"candidate_id", "job_id"}
+                )
+        }
+)
 public class JobApplication {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="CompanyName",nullable=false,length=100)
-    private String companyName;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "candidate_id", nullable = false)
+    private CandidateProfile candidate;
 
-    @Column(name="JobTitle",nullable=false,length=100)
-    private String jobTitle;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "job_id", nullable = false)
+    private Job job;
 
-    @Column(name="ApplicationDate",nullable=false)
-    private LocalDate applicationDate;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ApplicationStatus status = ApplicationStatus.APPLIED;
 
-    @Column(name="Status",nullable=false)
-    private String status;
+    private LocalDateTime appliedAt;
+
+    @Column(length = 2000)
+    private String coverLetter;
+
+    @PrePersist
+    protected void onCreate() {
+        appliedAt = LocalDateTime.now();
+    }
 
     public Long getId() {
         return id;
@@ -32,35 +49,43 @@ public class JobApplication {
         this.id = id;
     }
 
-    public String getCompanyName() {
-        return companyName;
+    public CandidateProfile getCandidate() {
+        return candidate;
     }
 
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
+    public void setCandidate(CandidateProfile candidate) {
+        this.candidate = candidate;
     }
 
-    public String getJobTitle() {
-        return jobTitle;
+    public Job getJob() {
+        return job;
     }
 
-    public void setJobTitle(String jobTitle) {
-        this.jobTitle = jobTitle;
+    public void setJob(Job job) {
+        this.job = job;
     }
 
-    public LocalDate getApplicationDate() {
-        return applicationDate;
-    }
-
-    public void setApplicationDate(LocalDate applicationDate) {
-        this.applicationDate = applicationDate;
-    }
-
-    public String getStatus() {
+    public ApplicationStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ApplicationStatus status) {
         this.status = status;
+    }
+
+    public LocalDateTime getAppliedAt() {
+        return appliedAt;
+    }
+
+    public void setAppliedAt(LocalDateTime appliedAt) {
+        this.appliedAt = appliedAt;
+    }
+
+    public String getCoverLetter() {
+        return coverLetter;
+    }
+
+    public void setCoverLetter(String coverLetter) {
+        this.coverLetter = coverLetter;
     }
 }
